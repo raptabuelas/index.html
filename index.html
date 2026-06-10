@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Davinia 💖</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle, #1a1a2e, #0f0f1a);
+  overflow: hidden;
+  font-family: Arial;
+}
+
+/* SOBRE */
+.envelope {
+  position: relative;
+  width: 320px;
+  height: 220px;
+  cursor: pointer;
+  perspective: 1000px;
+}
+
+.back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #ff4d6d;
+  border-radius: 10px;
+  z-index: 1;
+}
+
+.front {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #ff6b81;
+  clip-path: polygon(0 0, 100% 0, 50% 55%);
+  transform-origin: top;
+  transition: transform 1s;
+  z-index: 3;
+}
+
+.open .front {
+  transform: rotateX(180deg);
+}
+
+/* CARTA */
+.letter {
+  position: absolute;
+  width: 90%;
+  height: 90%;
+  background: white;
+  top: 5%;
+  left: 5%;
+  border-radius: 10px;
+  padding: 15px;
+  box-sizing: border-box;
+  z-index: 2;
+  transform: translateY(40px);
+  opacity: 0;
+  transition: 1s;
+}
+
+.open .letter {
+  transform: translateY(-60px);
+  opacity: 1;
+}
+
+/* TEXTO */
+h2 {
+  margin: 0;
+  color: #ff4d6d;
+}
+
+p {
+  color: #333;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+/* CORAZONES */
+.hearts {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.heart {
+  position: absolute;
+  color: #ff4d6d;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="envelope" id="envelope" onclick="openLetter()">
+  <div class="back"></div>
+  <div class="front"></div>
+
+  <div class="letter">
+    <h2>Para Davinia 💖</h2>
+    <p id="text"></p>
+  </div>
+</div>
+
+<div class="hearts" id="hearts"></div>
+
+<script>
+const envelope = document.getElementById("envelope");
+const text = document.getElementById("text");
+const hearts = document.getElementById("hearts");
+
+const message = "Perdón amor, se que aunq sea una tontería te ha afectado mas de lo que pensaba y no era mi intención, espero q con esto te consiga sacar una sonrisa porq verte feliz hace q yo lo sea también";
+
+let index = 0;
+
+function openLetter() {
+  envelope.classList.add("open");
+  startHearts();
+  typeWriter();
+}
+
+function typeWriter() {
+  if (index < message.length) {
+    text.innerHTML += message.charAt(index);
+    index++;
+    setTimeout(typeWriter, 40);
+  }
+}
+
+function startHearts() {
+  for (let i = 0; i < 30; i++) {
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.innerHTML = "💖";
+    h.style.left = Math.random() * 100 + "vw";
+    h.style.fontSize = (10 + Math.random() * 20) + "px";
+    h.style.animationDuration = (3 + Math.random() * 3) + "s";
+    hearts.appendChild(h);
+  }
+}
+</script>
+
+</body>
+</html>
